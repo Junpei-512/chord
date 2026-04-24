@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>協和音・不協和音ビジュアライザー（ピアノ音色）</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>協和音・不協和音ビジュアライザー</h1>
+
+  <!-- 音程選択 -->
+  <div class="section-label">音程を選ぶ</div>
+  <div class="iv-group" id="ivbtns"></div>
+
+  <!-- 統計カード -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-lbl">周波数比</div>
+      <div class="stat-val" id="s-ratio">3:2</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-lbl">うなり（Hz）</div>
+      <div class="stat-val" id="s-beat">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-lbl">協和度</div>
+      <div class="stat-val" id="s-cons">完全協和</div>
+    </div>
+  </div>
+
+  <!-- 協和度メーター -->
+  <div class="meter-section">
+    <div class="section-label">協和度メーター</div>
+    <div class="meter-gradient-bar">
+      <span>不協和</span>
+      <div class="gradient-line"></div>
+      <span>協和</span>
+    </div>
+    <div class="meter-bg">
+      <div class="meter-fill" id="c-meter" style="width:95%;background:#1D9E75;"></div>
+    </div>
+  </div>
+
+  <!-- 鍵盤 -->
+  <div class="piano-wrap">
+    <div class="section-label">鍵盤（光る鍵が鳴っている音）</div>
+    <svg id="piano-svg" viewBox="0 0 280 80"></svg>
+  </div>
+
+  <!-- 波形 / うなり -->
+  <div class="canvas-grid">
+    <div>
+      <div class="section-label">合成波形</div>
+      <canvas id="waveCanvas" height="90"></canvas>
+    </div>
+    <div>
+      <div class="section-label">うなりの周期</div>
+      <canvas id="beatCanvas" height="90"></canvas>
+    </div>
+  </div>
+
+  <!-- 倍音列 -->
+  <div class="harmonic-wrap">
+    <div class="section-label">倍音列の重なり</div>
+    <canvas id="harmonicCanvas" height="80"></canvas>
+  </div>
+
+  <!-- 基音スライダー -->
+  <div class="ctrl">
+    <label for="baseFreq">基音（Hz）</label>
+    <input type="range" id="baseFreq" min="200" max="500" step="1" value="261"
+           oninput="baseOut.textContent = this.value + 'Hz'; update()">
+    <span class="ctrl-val" id="baseOut">261Hz</span>
+  </div>
+
+  <!-- アクションボタン -->
+  <div class="action-row">
+    <button class="action-btn" onclick="playOnce()">▶ 再生（ピアノ）</button>
+    <button class="action-btn" onclick="resetFreq()">↺ 基音をリセット（261Hz）</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

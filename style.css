@@ -1,0 +1,226 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: sans-serif;
+  background: #fff;
+  color: #1a1a18;
+  padding: 1.5rem;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 1.25rem;
+  color: #1a1a18;
+}
+
+.section-label {
+  font-size: 12px;
+  color: #888780;
+  margin-bottom: 5px;
+}
+
+/* Interval buttons */
+.iv-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.ivbtn {
+  padding: 5px 10px;
+  border: 0.5px solid rgba(0,0,0,0.25);
+  border-radius: 8px;
+  background: #fff;
+  color: #1a1a18;
+  cursor: pointer;
+  font-size: 12px;
+  transition: background 0.15s;
+}
+
+.ivbtn:hover {
+  background: #f1efe8;
+}
+
+.ivbtn.active {
+  color: #fff;
+  border-color: transparent;
+}
+
+/* Stats row */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.stat-card {
+  background: #f1efe8;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.stat-lbl {
+  font-size: 12px;
+  color: #888780;
+  margin-bottom: 4px;
+}
+
+.stat-val {
+  font-size: 22px;
+  font-weight: 500;
+  color: #1a1a18;
+}
+
+/* Consonance meter */
+.meter-section {
+  margin-bottom: 12px;
+}
+
+.meter-gradient-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #888780;
+  margin-bottom: 4px;
+}
+
+.meter-gradient-bar .gradient-line {
+  flex: 1;
+  height: 4px;
+  background: linear-gradient(to right, #E24B4A, #EF9F27, #1D9E75);
+  border-radius: 2px;
+}
+
+.meter-bg {
+  background: #f1efe8;
+  border-radius: 6px;
+  height: 14px;
+  overflow: hidden;
+}
+
+.meter-fill {
+  height: 14px;
+  border-radius: 6px;
+  transition: width 0.3s, background 0.3s;
+}
+
+/* Piano SVG wrapper */
+.piano-wrap {
+  margin-bottom: 12px;
+}
+
+#piano-svg {
+  width: 100%;
+  border-radius: 8px;
+  border: 0.5px solid rgba(0,0,0,0.15);
+}
+
+.key-white {
+  fill: #f8f8f6;
+  stroke: #bbb;
+  stroke-width: 0.5px;
+  cursor: pointer;
+}
+
+.key-black {
+  fill: #2c2c2a;
+  stroke: #111;
+  stroke-width: 0.5px;
+  cursor: pointer;
+}
+
+.key-white.lit { fill: #b5d4f4; }
+.key-black.lit { fill: #185fa5; }
+
+/* Wave canvases */
+.canvas-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+}
+
+.harmonic-wrap {
+  margin-bottom: 14px;
+}
+
+/* Controls */
+.ctrl {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: #888780;
+}
+
+.ctrl label {
+  min-width: 90px;
+}
+
+.ctrl input[type="range"] {
+  flex: 1;
+  accent-color: #3266ad;
+}
+
+.ctrl .ctrl-val {
+  min-width: 48px;
+  font-weight: 500;
+  color: #1a1a18;
+  font-size: 13px;
+}
+
+/* Action buttons */
+.action-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.action-btn {
+  padding: 6px 14px;
+  border: 0.5px solid rgba(0,0,0,0.25);
+  border-radius: 8px;
+  background: #fff;
+  color: #1a1a18;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background 0.15s;
+}
+
+.action-btn:hover {
+  background: #f1efe8;
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  body { background: #1a1a18; color: #e8e6df; }
+  h1 { color: #e8e6df; }
+  .ivbtn { background: #2c2c2a; color: #e8e6df; border-color: rgba(255,255,255,0.2); }
+  .ivbtn:hover { background: #3a3a38; }
+  .stat-card { background: #2c2c2a; }
+  .stat-val { color: #e8e6df; }
+  .meter-bg { background: #2c2c2a; }
+  .section-label { color: #888780; }
+  .ctrl { color: #888780; }
+  .ctrl .ctrl-val { color: #e8e6df; }
+  .action-btn { background: #2c2c2a; color: #e8e6df; border-color: rgba(255,255,255,0.2); }
+  .action-btn:hover { background: #3a3a38; }
+}
